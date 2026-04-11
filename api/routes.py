@@ -135,10 +135,10 @@ def update_note(note_id):
             "error" :f"Note with id = {note_id} not found"
         }), 404
     if "title" in data and data["title"] is not None:
-        note["title"] = data["title"].strip() or note.title
+        note.title = data["title"].strip() or note.title
     if "text" in data and data["text"] is not None:
-        note["text"] = data["text"].strip() or note.text
-    note["updated_at"] = datetime.utcnow().isoformat() + "Z"
+        note.text = data["text"].strip() or note.text
+    note.updated_at =  datetime.utcnow() 
     g.db.commit()
     g.db.refresh(note)
     return jsonify(note.to_dict()), 201
